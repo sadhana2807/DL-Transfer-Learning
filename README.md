@@ -125,7 +125,7 @@ def train_model(model, train_loader,test_loader,num_epochs=10):
         model.train()
 
         print(f'Epoch [{epoch+1}/{num_epochs}], Train Loss: {train_losses[-1]:.4f}, Validation Loss: {val_losses[-1]:.4f}')
-    print("NAME : SUJIN M L \nREGISTER NUMBER :212225040435")
+    
     plt.figure(figsize=(8, 6))
     plt.plot(range(1, num_epochs + 1), train_losses, label='Train Loss', marker='o')
     plt.plot(range(1, num_epochs + 1), val_losses, label='Validation Loss', marker='s')
@@ -159,15 +159,14 @@ def test_model(model, test_loader):
     print(f'Test Accuracy: {accuracy:.4f}')
 
     cm = confusion_matrix(all_labels, all_preds)
-    print("NAME : SUJIN M L \nREGISTER NUMBER :212225040435")
+   
     plt.figure(figsize=(8, 6))
     sns.heatmap(cm, annot=True, fmt='d', cmap='Blues', xticklabels=train_dataset.classes, yticklabels=train_dataset.classes)
     plt.xlabel('Predicted')
     plt.ylabel('Actual')
     plt.title('Confusion Matrix')
     plt.show()
-    print("NAME: SUJIN M L")
-    print("REGISTER NUMBER : 212225040435")
+    
     print("Classification Report:")
     print(classification_report(all_labels, all_preds, target_names=train_dataset.classes))
 
